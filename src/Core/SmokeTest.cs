@@ -62,6 +62,7 @@ public partial class SmokeTest : Node
         CheckCourseCatalog();
         CheckCourseParsing();
         CheckRunStats();
+        CheckSupportNotice();
         CheckRunHistory();
         CheckRunRecord();
 
@@ -229,7 +230,21 @@ public partial class SmokeTest : Node
     /// Pure data behaviour with no engine dependency, so it is the cheapest
     /// place to pin how the leaderboard and the HUD will sort.
     /// </remarks>
-    private void CheckRunStats()
+    private void CheckSupportNotice()
+    {
+        GD.Print("\n-- support notice");
+
+        const long day = 24L * 60 * 60 * 1000;
+        const long t0 = 1_000_000_000_000;
+        Check("the notice waits two weeks after the first launch",
+            !Isolith.UI.SupportNotice.IsDue(t0, -1, false, t0 + 13 * day) && Isolith.UI.SupportNotice.IsDue(t0, -1, false, t0 + 14 * day));
+        Check("it appears at most once every 180 days",
+            !Isolith.UI.SupportNotice.IsDue(t0, t0 + 14 * day, false, t0 + 14 * day + 179 * day) && Isolith.UI.SupportNotice.IsDue(t0, t0 + 14 * day, false, t0 + 14 * day + 180 * day));
+        Check("the opt-out is permanent",
+            !Isolith.UI.SupportNotice.IsDue(t0, -1, true, t0 + 1000 * day));
+    }
+
+        private void CheckRunStats()
     {
         GD.Print("\n-- run stats");
 

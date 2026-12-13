@@ -45,6 +45,7 @@ public partial class MainMenu : Control
         AnchorBottom = 1;
 
         Build();
+        AddChild(new SupportNotice { Name = "SupportNotice" });
     }
 
     public override void _Input(InputEvent @event) => GameInput.Observe(@event);
