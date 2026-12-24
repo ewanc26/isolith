@@ -38,8 +38,6 @@ public sealed class SectionPerformance
     /// <summary>Seconds spent grounded and not moving — hesitation before a jump.</summary>
     public float IdleSeconds { get; set; }
 
-    // --- Per-mechanic outcomes ----------------------------------------------
-
     public int MoversPresent { get; set; }
     public int MoverDeaths { get; set; }
 
@@ -54,8 +52,6 @@ public sealed class SectionPerformance
 
     public int ConveyorsPresent { get; set; }
     public int ConveyorDeaths { get; set; }
-
-    // --- Derived signals -----------------------------------------------------
 
     /// <summary>How much slower than expected the section was. 1.0 is on pace.</summary>
     public float Pace => ExpectedDuration <= 0.01f

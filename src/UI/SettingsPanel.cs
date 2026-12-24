@@ -80,7 +80,6 @@ public partial class SettingsPanel : CenterContainer
 
         column.AddChild(MenuKit.Title("Settings", 30));
 
-        // --- Audio ---
         column.AddChild(Section("Audio"));
 
         _master = MenuKit.SliderRow(column, "Master volume", 0f, 1f, 0.05f,
@@ -89,7 +88,6 @@ public partial class SettingsPanel : CenterContainer
         _effects = MenuKit.SliderRow(column, "Effects volume", 0f, 1f, 0.05f,
             Settings.EffectsVolume, value => Settings.EffectsVolume = value, Percent);
 
-        // --- Display ---
         column.AddChild(Section("Display"));
 
         _fullscreen = MenuKit.CheckRow(column, "Fullscreen", Settings.Fullscreen,
@@ -102,7 +100,6 @@ public partial class SettingsPanel : CenterContainer
         _shake = MenuKit.SliderRow(column, "Camera shake", 0f, 1f, 0.05f,
             Settings.CameraShake, value => Settings.CameraShake = value, Percent);
 
-        // --- Game ---
         column.AddChild(Section("Game"));
 
         _notes = MenuKit.CheckRow(column,

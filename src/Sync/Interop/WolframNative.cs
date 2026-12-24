@@ -37,9 +37,7 @@ internal static unsafe partial class WolframNative
     /// </summary>
     internal static void Init() => RuntimeHelpers.RunClassConstructor(typeof(WolframNative).TypeHandle);
 
-    // ---------------------------------------------------------------------
     // Structs (layout mirrors the C declarations exactly)
-    // ---------------------------------------------------------------------
 
     /// <summary>Mirrors <c>wf_agent_post_result</c>. Release with <see cref="wf_agent_post_result_free"/>.</summary>
     [StructLayout(LayoutKind.Sequential)]
@@ -76,19 +74,11 @@ internal static unsafe partial class WolframNative
         public fixed ulong Reserved[32];
     }
 
-    // ---------------------------------------------------------------------
-    // Agent lifecycle
-    // ---------------------------------------------------------------------
-
     [LibraryImport(WolframLibrary.ImportName, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial IntPtr wf_agent_new(string serviceUrl);
 
     [LibraryImport(WolframLibrary.ImportName)]
     internal static partial void wf_agent_free(IntPtr agent);
-
-    // ---------------------------------------------------------------------
-    // Session
-    // ---------------------------------------------------------------------
 
     [LibraryImport(WolframLibrary.ImportName, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int wf_agent_login(IntPtr agent, string identifier, string password);
@@ -103,10 +93,6 @@ internal static unsafe partial class WolframNative
     /// <summary>Borrowed UTF-8 handle; do not free.</summary>
     [LibraryImport(WolframLibrary.ImportName)]
     internal static partial IntPtr wf_agent_get_handle(IntPtr agent);
-
-    // ---------------------------------------------------------------------
-    // Repo records
-    // ---------------------------------------------------------------------
 
     /// <summary>
     /// <c>com.atproto.repo.putRecord</c> with a freshly minted monotonic TID
@@ -138,9 +124,7 @@ internal static unsafe partial class WolframNative
     [LibraryImport(WolframLibrary.ImportName)]
     internal static partial void wf_response_free(ref Response response);
 
-    // ---------------------------------------------------------------------
     // Posts (used for the optional "share your run" post)
-    // ---------------------------------------------------------------------
 
     [LibraryImport(WolframLibrary.ImportName, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int wf_agent_post(IntPtr agent, string text, out PostResult result);

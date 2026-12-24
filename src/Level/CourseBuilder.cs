@@ -67,10 +67,6 @@ public static class CourseBuilder
         return new Built(root, Course.ToVector(course.Spawn), shards, checkpoints, goal);
     }
 
-    // -----------------------------------------------------------------------
-    // Blocks
-    // -----------------------------------------------------------------------
-
     private static void AddBlock(Node3D root, BlockDef block)
     {
         Vector3 position = Course.ToVector(block.Position);
@@ -188,10 +184,6 @@ public static class CourseBuilder
         root.AddChild(platform);
     }
 
-    // -----------------------------------------------------------------------
-    // Pickups and markers
-    // -----------------------------------------------------------------------
-
     private static Shard AddShard(Node3D root, Vector3 position)
     {
         var shard = new Shard
@@ -297,10 +289,6 @@ public static class CourseBuilder
         root.AddChild(goal);
         return goal;
     }
-
-    // -----------------------------------------------------------------------
-    // Primitives
-    // -----------------------------------------------------------------------
 
     internal static CollisionShape3D BoxShape(Vector3 size) =>
         new() { Shape = new BoxShape3D { Size = size } };

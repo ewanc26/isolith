@@ -93,10 +93,6 @@ public sealed class AdaptiveDirector
         return Build(previous);
     }
 
-    // -----------------------------------------------------------------------
-    // Reacting
-    // -----------------------------------------------------------------------
-
     private void Adjust(SectionPerformance previous)
     {
         float confidence = previous.Confidence;
@@ -209,10 +205,6 @@ public sealed class AdaptiveDirector
     }
 
     private static float Grow(float value, float amount) => Mathf.Min(value + amount, 1.0f);
-
-    // -----------------------------------------------------------------------
-    // Building the recipe
-    // -----------------------------------------------------------------------
 
     private SectionSpec Build(SectionPerformance previous)
     {
