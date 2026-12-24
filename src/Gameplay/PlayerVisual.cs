@@ -112,10 +112,6 @@ public partial class PlayerVisual : Node3D
         PoseAir(dt);
     }
 
-    // -----------------------------------------------------------------------
-    // Poses
-    // -----------------------------------------------------------------------
-
     private void PoseGround(float speed, float dt)
     {
         float swing = Mathf.Sin(_phase);
@@ -173,10 +169,6 @@ public partial class PlayerVisual : Node3D
         Blend(_armL, new Vector3(reach, 0, Mathf.DegToRad(-16)), _airborneBlend, dt);
         Blend(_armR, new Vector3(reach, 0, Mathf.DegToRad(16)), _airborneBlend, dt);
     }
-
-    // -----------------------------------------------------------------------
-    // Helpers
-    // -----------------------------------------------------------------------
 
     private void Approach(Node3D? node, Vector3 target, float dt)
     {

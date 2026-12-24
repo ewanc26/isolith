@@ -49,11 +49,6 @@ PALETTE = {
 OUTPUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "models" / "player.glb"
 
 
-# ---------------------------------------------------------------------------
-# Scene helpers
-# ---------------------------------------------------------------------------
-
-
 def clear_scene() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -154,11 +149,6 @@ def parent_to(child, parent) -> None:
     child.matrix_parent_inverse = Matrix.Identity(4)
     child.location = child_origin - parent_origin
     child.rotation_euler = (0.0, 0.0, 0.0)
-
-
-# ---------------------------------------------------------------------------
-# The character
-# ---------------------------------------------------------------------------
 
 
 def build() -> None:

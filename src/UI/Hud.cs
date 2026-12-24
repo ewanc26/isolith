@@ -181,10 +181,6 @@ public partial class Hud : CanvasLayer
             : GameInput.UsingGamepad ? "Sync off — Back" : "Sync off — F1";
     }
 
-    // -----------------------------------------------------------------------
-    // Construction
-    // -----------------------------------------------------------------------
-
     private void BuildStatsCorner()
     {
         var margin = new MarginContainer { AnchorRight = 1, AnchorBottom = 1 };
@@ -405,10 +401,6 @@ public partial class Hud : CanvasLayer
         row.AddChild(_syncLine);
     }
 
-    // -----------------------------------------------------------------------
-    // Updates
-    // -----------------------------------------------------------------------
-
     private void OnStatsChanged(RunStats stats)
     {
         _time.Text = stats.TimeText;
@@ -488,10 +480,6 @@ public partial class Hud : CanvasLayer
         _best.Text = best is null ? "No best yet" : $"Best {best.TimeText}";
         _best.Modulate = new Color(1, 1, 1, 0.5f);
     }
-
-    // -----------------------------------------------------------------------
-    // Widgets
-    // -----------------------------------------------------------------------
 
     private static Label Heading(string text)
     {

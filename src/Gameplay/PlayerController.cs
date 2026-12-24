@@ -19,15 +19,11 @@ namespace Isolith.Gameplay;
 [GlobalClass]
 public partial class PlayerController : CharacterBody3D
 {
-    // --- Horizontal movement -------------------------------------------------
-
     [Export] public float MoveSpeed { get; set; } = 7.0f;
     [Export] public float GroundAcceleration { get; set; } = 65.0f;
     [Export] public float GroundFriction { get; set; } = 55.0f;
     [Export] public float AirAcceleration { get; set; } = 32.0f;
     [Export] public float AirFriction { get; set; } = 6.0f;
-
-    // --- Ice surfaces ---------------------------------------------------------
 
     /// <summary>Ground acceleration while standing on ice. Deliberately mushy.</summary>
     [Export] public float IceAcceleration { get; set; } = 14.0f;
@@ -38,8 +34,6 @@ public partial class PlayerController : CharacterBody3D
     /// happening the moment the stick is released.
     /// </summary>
     [Export] public float IceFriction { get; set; } = 3.0f;
-
-    // --- Jumping -------------------------------------------------------------
 
     /// <summary>Apex height, in metres, of a fully held jump.</summary>
     [Export] public float JumpHeight { get; set; } = 2.45f;
@@ -67,8 +61,6 @@ public partial class PlayerController : CharacterBody3D
     /// <summary>How quickly the character turns to face its heading, in turns/second.</summary>
     [Export] public float TurnSpeed { get; set; } = 12.0f;
 
-    // --- Dashing -------------------------------------------------------------
-
     /// <summary>Horizontal speed held for the duration of a dash.</summary>
     [Export] public float DashSpeed { get; set; } = 13.0f;
 
@@ -77,8 +69,6 @@ public partial class PlayerController : CharacterBody3D
 
     /// <summary>Seconds before another dash is allowed.</summary>
     [Export] public float DashCooldown { get; set; } = 0.85f;
-
-    // --- Wind columns ---------------------------------------------------------
 
     /// <summary>
     /// Upward acceleration while inside a vent, applied to both falling and
@@ -112,8 +102,6 @@ public partial class PlayerController : CharacterBody3D
             _ventCount--;
     }
 
-    // --- Gust wind ------------------------------------------------------------
-
     /// <summary>
     /// How quickly the wind's planar drag takes hold, in m/s per second. It
     /// has to beat ground friction (55) or a standing player would never be
@@ -139,8 +127,6 @@ public partial class PlayerController : CharacterBody3D
     /// Removing the field itself, not a count, keeps overlapping gusts honest.
     /// </summary>
     public void ExitGust(GustField field) => _gusts.Remove(field);
-
-    // --- Wiring --------------------------------------------------------------
 
     /// <summary>The camera whose yaw defines "forward". Set by the game manager.</summary>
     public IsometricCamera? Camera { get; set; }
@@ -222,10 +208,6 @@ public partial class PlayerController : CharacterBody3D
         _wasOnFloor = IsOnFloor();
         _previousFallSpeed = Velocity.Y;
     }
-
-    // -----------------------------------------------------------------------
-    // Movement
-    // -----------------------------------------------------------------------
 
     private void UpdateTimers(float dt)
     {
@@ -439,10 +421,6 @@ public partial class PlayerController : CharacterBody3D
         Jumped?.Invoke(false);
     }
 
-    // -----------------------------------------------------------------------
-    // Reactions
-    // -----------------------------------------------------------------------
-
     /// <summary>Remembers the current floor, keeping the last one while airborne.</summary>
     private void TrackFloor()
     {
@@ -513,9 +491,7 @@ public partial class PlayerController : CharacterBody3D
         };
     }
 
-    // -----------------------------------------------------------------------
     // Squash and stretch — cheap weight, no animation data required
-    // -----------------------------------------------------------------------
 
     private Vector3 _squashTarget = Vector3.One;
 
@@ -535,10 +511,6 @@ public partial class PlayerController : CharacterBody3D
         _squashTarget = _squashTarget.Lerp(Vector3.One, Mathf.Min(1.0f, 9.0f * dt));
         Visual.Scale = Visual.Scale.Lerp(_visualScale * _squashTarget, Mathf.Min(1.0f, 18.0f * dt));
     }
-
-    // -----------------------------------------------------------------------
-    // External control
-    // -----------------------------------------------------------------------
 
     /// <summary>Teleports the player and clears all momentum and jump state.</summary>
     public void Respawn(Vector3 position)

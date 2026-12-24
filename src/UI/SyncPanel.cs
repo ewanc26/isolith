@@ -90,10 +90,6 @@ public partial class SyncPanel : CanvasLayer
             _identifier.GrabFocus();
     }
 
-    // -----------------------------------------------------------------------
-    // Sync events
-    // -----------------------------------------------------------------------
-
     private void OnRunCompleted(RunStats run)
     {
         _lastRun = run;
@@ -151,10 +147,6 @@ public partial class SyncPanel : CanvasLayer
         _history.Text = string.Join('\n', lines);
     }
 
-    // -----------------------------------------------------------------------
-    // Actions
-    // -----------------------------------------------------------------------
-
     private void OnSignInPressed()
     {
         if (string.IsNullOrWhiteSpace(_identifier.Text) || string.IsNullOrEmpty(_password.Text))
@@ -200,10 +192,6 @@ public partial class SyncPanel : CanvasLayer
 
         _hud.SetSyncStatus(signedIn, _sync.Handle);
     }
-
-    // -----------------------------------------------------------------------
-    // Construction
-    // -----------------------------------------------------------------------
 
     private void Build()
     {

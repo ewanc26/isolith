@@ -133,10 +133,6 @@ public partial class GameManager : Node3D
         CheckKillPlane();
     }
 
-    // -----------------------------------------------------------------------
-    // Course lifecycle
-    // -----------------------------------------------------------------------
-
     /// <summary>Loads and builds a course, replacing whatever was loaded before.</summary>
     public void LoadCourse(string resourcePath)
     {
@@ -233,10 +229,6 @@ public partial class GameManager : Node3D
         Rebuild();
     }
 
-    // -----------------------------------------------------------------------
-    // Endless mode
-    // -----------------------------------------------------------------------
-
     /// <summary>Starts a fresh endless run, replacing anything already running.</summary>
     private void BeginEndless()
     {
@@ -324,10 +316,6 @@ public partial class GameManager : Node3D
         Effects.Burst(_courseRoot, _player.GlobalPosition + Vector3.Up * 0.6f, Palette.Shard, amount: 14, speed: 3.5f);
         StatsChanged?.Invoke(Stats);
     }
-
-    // -----------------------------------------------------------------------
-    // Events
-    // -----------------------------------------------------------------------
 
     private void OnShardCollected(Shard shard)
     {
@@ -434,10 +422,6 @@ public partial class GameManager : Node3D
 
     private void ClearDying() => _dying = false;
 
-    // -----------------------------------------------------------------------
-    // State
-    // -----------------------------------------------------------------------
-
     /// <summary>True while a panel holds the keyboard; see <see cref="SetUiFocus"/>.</summary>
     public bool UiFocused => _uiFocused;
 
@@ -477,10 +461,6 @@ public partial class GameManager : Node3D
         State = state;
         StateChanged?.Invoke(state);
     }
-
-    // -----------------------------------------------------------------------
-    // Helpers
-    // -----------------------------------------------------------------------
 
     private static IEnumerable<Hazard> FindHazards(Node root)
     {

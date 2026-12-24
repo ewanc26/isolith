@@ -114,10 +114,6 @@ public partial class EndlessCourse : Node3D
             current.IdleSeconds += (float)delta;
     }
 
-    // -----------------------------------------------------------------------
-    // Section lifecycle
-    // -----------------------------------------------------------------------
-
     private LiveSection Current => _sections[Mathf.Clamp(_currentIndex, 0, _sections.Count - 1)];
 
     /// <summary>Generates, builds, and links the next section onto the frontier.</summary>
@@ -227,10 +223,6 @@ public partial class EndlessCourse : Node3D
         return history.Count == 0 ? null : history[^1];
     }
 
-    // -----------------------------------------------------------------------
-    // Measurement
-    // -----------------------------------------------------------------------
-
     private void OnJumped(bool fromBouncePad)
     {
         if (_currentIndex < 0 || _sections.Count == 0)
@@ -329,10 +321,6 @@ public partial class EndlessCourse : Node3D
                 break;
         }
     }
-
-    // -----------------------------------------------------------------------
-    // Setup
-    // -----------------------------------------------------------------------
 
     /// <summary>A generous starting platform, so the run does not open mid-jump.</summary>
     private SectionAnchor BuildSpawnPad()

@@ -80,10 +80,6 @@ public partial class SyncService : Node
         _gate.Dispose();
     }
 
-    // -----------------------------------------------------------------------
-    // Operations
-    // -----------------------------------------------------------------------
-
     /// <summary>
     /// Signs in with an app password.
     /// </summary>
@@ -198,10 +194,6 @@ public partial class SyncService : Node
         });
     }
 
-    // -----------------------------------------------------------------------
-    // Thread-pool plumbing
-    // -----------------------------------------------------------------------
-
     /// <summary>
     /// Runs a blocking SDK operation off the main thread, funnelling any failure
     /// into <see cref="SyncState.Failed"/> rather than letting it escape.
@@ -233,9 +225,7 @@ public partial class SyncService : Node
         });
     }
 
-    // -----------------------------------------------------------------------
     // Main-thread callbacks (invoked via CallDeferred)
-    // -----------------------------------------------------------------------
 
     private void OnSignedIn(string handle, string did)
     {

@@ -28,8 +28,6 @@ public static class Settings
     /// <summary>Raised after any setting changes, so open UI can refresh.</summary>
     public static event Action? Changed;
 
-    // --- Values --------------------------------------------------------------
-
     /// <summary>Overall volume, 0–1.</summary>
     public static float MasterVolume
     {
@@ -100,8 +98,6 @@ public static class Settings
         set => Set(nameof(SyncService), value);
     }
 
-    // --- Lifecycle -----------------------------------------------------------
-
     /// <summary>Applies everything that has to be pushed into the engine.</summary>
     public static void Apply()
     {
@@ -136,8 +132,6 @@ public static class Settings
         Apply();
         Changed?.Invoke();
     }
-
-    // --- Storage -------------------------------------------------------------
 
     private static void Load()
     {

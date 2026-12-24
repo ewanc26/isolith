@@ -38,10 +38,6 @@ public static class GenerationTests
         DirectorHoldsOnEdgeLandings(envelope, check);
     }
 
-    // -----------------------------------------------------------------------
-    // Envelope
-    // -----------------------------------------------------------------------
-
     private static void EnvelopeIsSane(JumpEnvelope envelope, Action<string, bool> check)
     {
         check($"envelope derived from player tuning ({envelope})",
@@ -53,10 +49,6 @@ public static class GenerationTests
         check("a bounce pad reaches further than a jump",
             envelope.SafeBounceGap > envelope.SafeGap);
     }
-
-    // -----------------------------------------------------------------------
-    // The invariant
-    // -----------------------------------------------------------------------
 
     /// <summary>
     /// No generated jump may exceed what the player can physically do, at any
@@ -154,10 +146,6 @@ public static class GenerationTests
         check("the same seed produces the same section",
             first.Course.Hash == second.Course.Hash);
     }
-
-    // -----------------------------------------------------------------------
-    // The director
-    // -----------------------------------------------------------------------
 
     private static void DirectorEasesAfterDeaths(JumpEnvelope envelope, Action<string, bool> check)
     {
@@ -410,10 +398,6 @@ public static class GenerationTests
 
         check("the director stays in bounds under 500 random sections", inRange);
     }
-
-    // -----------------------------------------------------------------------
-    // Fixtures
-    // -----------------------------------------------------------------------
 
     /// <summary>
     /// A spec that pushes every parameter past what the director would ask for,

@@ -66,7 +66,7 @@ public static class Palette
     private static StandardMaterial3D? _playerBody;
     private static StandardMaterial3D? _playerTrim;
 
-    // --- Neutral geometry: textured where the assets are available -----------
+    // Neutral geometry: textured where the assets are available
 
     public static StandardMaterial3D Solid =>
         _stone ??= Textured("Rock030", Stone, roughness: 0.85f);
@@ -98,7 +98,7 @@ public static class Palette
     /// </summary>
     public static StandardMaterial3D Updraft => _gale ??= Emissive(Gale, energy: 0.25f);
 
-    // --- Gameplay signals: always flat and emissive ---------------------------
+    // Gameplay signals: always flat and emissive
 
     public static StandardMaterial3D Spike => _hazard ??= Emissive(Hazard, energy: 0.5f);
     public static StandardMaterial3D Springboard => _bounce ??= Emissive(Bounce, energy: 0.7f);
@@ -124,10 +124,6 @@ public static class Palette
     /// <summary>True when the third-party texture packs are present.</summary>
     public static bool TexturesAvailable =>
         ResourceLoader.Exists($"{TextureRoot}/Rock030/Rock030_1K-JPG_Color.jpg");
-
-    // -----------------------------------------------------------------------
-    // Construction
-    // -----------------------------------------------------------------------
 
     /// <summary>
     /// Builds a triplanar PBR material from an ambientCG pack, falling back to a

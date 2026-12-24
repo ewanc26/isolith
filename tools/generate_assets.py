@@ -28,11 +28,6 @@ SAMPLE_RATE = 44_100
 AMPLITUDE = 0.62  # headroom below clipping, before per-clip gain
 
 
-# ---------------------------------------------------------------------------
-# Envelope and oscillator helpers
-# ---------------------------------------------------------------------------
-
-
 def envelope(t: float, duration: float, attack: float, decay_shape: float) -> float:
     """Percussive envelope: a short linear attack, then exponential decay.
 
@@ -62,11 +57,6 @@ def sweep(start_hz: float, end_hz: float, t: float, duration: float) -> float:
 
 def noise(rng: random.Random) -> float:
     return rng.uniform(-1.0, 1.0)
-
-
-# ---------------------------------------------------------------------------
-# Clips
-# ---------------------------------------------------------------------------
 
 
 def jump(rng: random.Random) -> list[float]:
@@ -202,11 +192,6 @@ CLIPS = {
     "complete": complete,
     "dash": dash,
 }
-
-
-# ---------------------------------------------------------------------------
-# Writing
-# ---------------------------------------------------------------------------
 
 
 def normalise(samples: list[float]) -> list[float]:

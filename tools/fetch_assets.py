@@ -41,9 +41,7 @@ DEST = ROOT / "assets" / "thirdparty"
 
 USER_AGENT = "isolith-asset-fetch/1.0 (+https://github.com/ewanc26/isolith)"
 
-# ---------------------------------------------------------------------------
 # What we pull, and why
-# ---------------------------------------------------------------------------
 
 # The sky. A 2K panorama is ample: the camera is orthographic, the scene is
 # fogged, and the sky is never the subject.
@@ -86,11 +84,6 @@ def material_url(asset_id: str) -> str:
     return f"https://ambientcg.com/get?file={asset_id}_1K-JPG.zip"
 
 
-# ---------------------------------------------------------------------------
-# Fetching
-# ---------------------------------------------------------------------------
-
-
 def download(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
 
@@ -110,11 +103,6 @@ def write(relative: str, data: bytes) -> pathlib.Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     return path
-
-
-# ---------------------------------------------------------------------------
-# Steps
-# ---------------------------------------------------------------------------
 
 
 def fetch_hdri(lock: dict, update: bool) -> None:

@@ -226,10 +226,6 @@ public sealed class SectionGenerator
         };
     }
 
-    // -----------------------------------------------------------------------
-    // Pieces
-    // -----------------------------------------------------------------------
-
     private static BlockKind ChooseKind(SectionSpec spec, RandomNumberGenerator rng, int step, bool afterBounce)
     {
         // Never two bounce pads in a row: the second one is unreadable while
@@ -334,10 +330,6 @@ public sealed class SectionGenerator
 
         return Course.Parse(JsonSerializer.Serialize(course), $"generated:{spec.Seed}");
     }
-
-    // -----------------------------------------------------------------------
-    // Helpers
-    // -----------------------------------------------------------------------
 
     private static float[] Components(Vector3 value) => new[] { value.X, value.Y, value.Z };
 

@@ -189,10 +189,6 @@ public sealed class WolframAgent : IDisposable
         }
     }
 
-    // -----------------------------------------------------------------------
-    // Call plumbing
-    // -----------------------------------------------------------------------
-
     private delegate int ResponseCall(IntPtr agent, out WolframNative.Response response);
 
     private string WithResponse(ResponseCall call, string operation)

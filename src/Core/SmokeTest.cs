@@ -100,10 +100,6 @@ public partial class SmokeTest : Node
         Finish();
     }
 
-    // -----------------------------------------------------------------------
-    // Checks
-    // -----------------------------------------------------------------------
-
     private async System.Threading.Tasks.Task CheckCourseAsync(GameManager game, string path)
     {
         GD.Print($"\n-- {path}");
@@ -637,8 +633,6 @@ public partial class SmokeTest : Node
             Check("a broken course load leaves the previous course running",
                 game.Course is { Id: "ascent" } && game.Course.Hash == courseHash);
 
-            // --- Falling out of the world -------------------------------
-
             int deaths = game.Stats.Deaths;
             Vector3 below = new(0, game.Course.KillPlaneY - 2.0f, 0);
             game.Player.GlobalPosition = below;
@@ -649,8 +643,6 @@ public partial class SmokeTest : Node
                 game.Stats.Deaths == deaths + 1);
             Check("a death returns the player to the spawn",
                 game.Player.GlobalPosition.DistanceTo(new Vector3(0, 1.5f, 0)) < 1.0f);
-
-            // --- Checkpoints ---------------------------------------------
 
             game.Player.GlobalPosition = new Vector3(0, 1.8f, -25);
             for (int frame = 0; frame < 5; frame++)
@@ -663,8 +655,6 @@ public partial class SmokeTest : Node
             Check("a second death returns the player to the checkpoint",
                 game.Stats.Deaths == deaths + 2
                     && game.Player.GlobalPosition.DistanceTo(new Vector3(0, 3.0f, -25)) < 1.0f);
-
-            // --- Finishing -----------------------------------------------
 
             float goalY = Course.ToVector(game.Course.Goal).Y;
             game.Player.GlobalPosition = new Vector3(-25, goalY, 11);
@@ -1193,10 +1183,6 @@ public partial class SmokeTest : Node
             GD.Print($"libwolfram: not available ({ex.GetType().Name}) — sync disabled, game unaffected.");
         }
     }
-
-    // -----------------------------------------------------------------------
-    // Helpers
-    // -----------------------------------------------------------------------
 
     private static IEnumerable<string> CoursePaths()
     {
